@@ -18,7 +18,8 @@ network={`
 ```
 
 If this isn't automatically picked up after a few seconds then manually restart the wireless interface (normally wlan0)
-```sudo ifdown wlan0
+```
+sudo ifdown wlan0
 sudo ifup wlan0
 ```
 Use `ifconfig wlan0` to check if the Pi now has an IP address - if the `net addr` has an address by it, the device is connected to the network.
