@@ -16,22 +16,18 @@ network={`
     psk="Your_wifi_password"
 }
 ```
+
 If this isn't automatically picked up after a few seconds then manually restart the wireless interface (normally wlan0)
-'''
-sudo ifdown wlan0
+```sudo ifdown wlan0
 sudo ifup wlan0
-'''
-Use 'ifconfig wlan0' to check if the Pi now has an IP address - if the 'inet addr' has an address by it, the device is connected to the network.
+```
+Use `ifconfig wlan0` to check if the Pi now has an IP address - if the `net addr` has an address by it, the device is connected to the network.
 
 ###To be able to run 'ping' without sudo
 For some reason Ping required sudo access in the latest Raspbian (installed December 2015). Changing permission of the ping executable solved the problem. If you get this response _ping: icmp open socket: Operation not permitted_ then try these
 `chmod 4755 /bin/ping` - seems to work until the next reboot.
 
-To make it permanent, use the 'setcap' command:
-
-'''
-sudo setcap \'cap_net_raw=+ep\' /bin/ping
-'''
+To make it permanent, use the *setcap* command: `sudo setcap 'cap_net_raw=+ep' /bin/ping`
 
 ###To be able to ping Windows PCs by Name:
 ```
