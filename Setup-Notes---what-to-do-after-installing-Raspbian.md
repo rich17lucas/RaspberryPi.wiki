@@ -16,9 +16,12 @@ network={`
     psk="Your_wifi_password"
 }
 ```
+
 ###To be able to run 'ping' without sudo
-For some reason Ping required sudo access in the latest Raspbian (installed December 2015). Changing permission of the ping executable solved the problem. If you get this response 'ping: icmp open socket: Operation not permitted' then try these
-`chmod 4755 /bin/ping` - at least until the next reboot it seems. To make it permanent, use the 'setcap' command:
+For some reason Ping required sudo access in the latest Raspbian (installed December 2015). Changing permission of the ping executable solved the problem. If you get this response _ping: icmp open socket: Operation not permitted_ then try these
+`chmod 4755 /bin/ping` - seems to work until the next reboot.
+
+To make it permanent, use the 'setcap' command:
 
 '''
 sudo setcap \'cap_net_raw=+ep\' /bin/ping
@@ -31,8 +34,6 @@ sudo apt-get install winbind
 sudo apt-get install libnss-winbind
 sudo vi /etc/nsswitch and append 'wins' after 'files''
 ```
-
-
 
 ###Alias vi to vim 
 Habit - use 'vim' all the time so save my sanity I alias vim to vi
