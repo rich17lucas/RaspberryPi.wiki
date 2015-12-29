@@ -26,7 +26,7 @@ sudo vi /etc/nsswitch and append 'wins' after 'files''
 ```
 
 ###To be able to run 'ping' without sudo
-For some reason Ping would only with the latest Raspbian (installed December 2015)
+For some reason Ping required sudo access in the latest Raspbian (installed December 2015). Changing permission of the ping executable solved the problem.
 `chmod 4755 /bin/ping`
 
 ###Alias vi to vim 
