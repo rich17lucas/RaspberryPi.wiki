@@ -1,5 +1,6 @@
 
-## Setup Notes - what to do after installing Raspbian
+After installing Raspbian from the Noobs card, there are a number of steps that I find make the Pi more usable.
+
 To be able to connect to Wifi, enable the the WLAN0 interface if not enabled by default.
 (https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md)
 
@@ -28,9 +29,6 @@ sudo vi /etc/nsswitch and append 'wins' after 'files''
 For some reason Ping would only with the latest Raspbian (installed December 2015)
 `chmod 4755 /bin/ping`
 
-###Install xrdp for remote desktop
-`sudo apt-get install xrdp`
-
 ###Alias vi to vim 
 Habit - use 'vim' all the time so save my sanity I alias vim to vi
 `vi ~.bashrc`
@@ -48,3 +46,7 @@ Launch the raspi-config utility
 `sudo raspi-config`
 Option 2 - Change User Password
 This will drop you out to the terminal session prompting you for a new password.
+
+###Install xrdp for remote desktop
+`sudo apt-get install xrdp`
+Once this is done, you can reboot the pi, disconnect it from the keyboard and the monitor, and use a remote desktop client (Remote Desktop (Windows)), Remmina (Ubunto Linux)). This releases 2 USB ports for more interesting items such as the Polulu servo controller.
