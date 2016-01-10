@@ -59,3 +59,6 @@ This will drop you out to the terminal session prompting you for a new password.
 ###Install xrdp for remote desktop
 `sudo apt-get install xrdp`
 Once this is done, you can reboot the pi, disconnect it from the keyboard and the monitor, and use a remote desktop client (Remote Desktop (Windows)), Remmina (Ubunto Linux)). This releases 2 USB ports for more interesting items such as the Polulu servo controller.
+
+####Install modified keyboard mapping file for xrdp
+The xrdp package does not come with a UK keyboard mapping file. You could generate one but it'll have some incorrect keys. But Robin who writes the blog **Component Parts** has generated one that works well. His post [Fixing UK keyboard mapping for Xrdp](http://component-parts.blogspot.co.uk/2012/08/fixing-uk-keyboard-mapping-for-xrdp.html) describes how to download the file and where to install it. It is also saved in this repo.
